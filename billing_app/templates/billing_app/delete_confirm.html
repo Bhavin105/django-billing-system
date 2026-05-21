@@ -1,0 +1,12 @@
+{% extends 'billing_app/base.html' %}
+{% block content %}
+    <div style="background-color: #2c2c3e; padding: 20px; border-radius: 8px; max-width: 400px; color: white;">
+        <h3>Are you sure?</h3>
+        <p>Do you really want to delete "<strong>{{ product.name }}</strong>"?</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" style="background-color: #f44336; color: white; padding: 10px; border: none; border-radius: 4px;">Yes, Delete</button>
+            <a href="{% url 'inventory_list' %}" style="color: gray; margin-left: 10px;">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

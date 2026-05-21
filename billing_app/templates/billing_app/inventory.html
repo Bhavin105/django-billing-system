@@ -1,0 +1,28 @@
+{% extends 'billing_app/base.html' %}
+
+{% block content %}
+    <h3>Inventory Management</h3>
+    <a href="{% url 'add_product' %}" style="color: #4CAF50; text-decoration: none; font-weight: bold;">+ Add New Product</a>
+    
+    <table border="1" style="width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left;">
+        <tr style="background-color: #2c2c3e; color: white;">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price (₹)</th>
+            <th>Stock Qty</th>
+            <th>Actions</th> </tr>
+        {% for product in products %}
+        <tr style="color: white; border-bottom: 1px solid #444;">
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.qty }}</td>
+            <td> <a href="{% url 'update_product' product.id %}" style="color: #008CBA; margin-right: 10px;">Edit</a>
+                <a href="{% url 'delete_product' product.id %}" style="color: #f44336;">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center; padding:10px;">No products found.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

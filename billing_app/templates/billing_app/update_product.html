@@ -1,0 +1,12 @@
+{% extends 'billing_app/base.html' %}
+{% block content %}
+    <div style="background-color: #2c2c3e; padding: 20px; border-radius: 8px; max-width: 400px; color: white;">
+        <h3>Update Product</h3>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="background-color: #FF9800; color: white; padding: 10px; border: none; border-radius: 4px;">Update</button>
+            <a href="{% url 'inventory_list' %}" style="color: gray; margin-left: 10px;">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'billing_app/base.html' %}
+
+{% block content %}
+    <h3>Add Product to Inventory</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px;">Save Product</button>
+    </form>
+{% endblock %}
