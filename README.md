@@ -18,6 +18,7 @@ A Django-based Billing Management System with POS and invoice management functio
 ## Installation
 
 pip install -r requirements.txt
+
 python manage.py runserver
 
 ## Author
